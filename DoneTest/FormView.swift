@@ -65,8 +65,11 @@ struct FormView: View {
             ToolbarItem(placement: .keyboard) {
                 HStack {
                     Spacer()
-                    Button("Done") {
-                        focusedField = nil
+                    if let field = focusedField,
+                       [FormField.age, .height, .weight, .phoneNumber].contains(field) {
+                        Button("Done") {
+                            focusedField = nil
+                        }
                     }
                 }
             }
