@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-enum FormField {
+enum FormField: CaseIterable {
     case fullName, age, emailAddress, height, city, weight, phoneNumber
 }
 
