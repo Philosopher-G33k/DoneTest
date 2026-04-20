@@ -26,6 +26,7 @@ struct HomeView: View {
             .buttonStyle(.borderedProminent)
             .padding(.top, 12)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .navigationBarHidden(true)
     }
 }
