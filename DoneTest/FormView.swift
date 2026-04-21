@@ -22,6 +22,13 @@ struct FormView: View {
 
     @FocusState private var focusedField: FormField?
 
+    private var isNumberPadFocused: Bool {
+        switch focusedField {
+        case .age, .height, .weight, .phoneNumber: return true
+        default: return false
+        }
+    }
+
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
@@ -63,10 +70,9 @@ struct FormView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .keyboard) {
-                HStack {
-                    Spacer()
-                    if let field = focusedField,
-                       [FormField.age, .height, .weight, .phoneNumber].contains(field) {
+                if isNumberPadFocused {
+                    HStack {
+                        Spacer()
                         Button("Done") {
                             focusedField = nil
                         }
